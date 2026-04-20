@@ -1,5 +1,5 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
+from logs.logger import log
 class Chunking():
     def __init__(self):
         pass 
@@ -9,8 +9,10 @@ class Chunking():
             chunk_size=100,
             chunk_overlap=50
         )
-
-        chunks = splitter.split_documents(docs)
+        try:
+            chunks = splitter.split_documents(docs)
+        except Exception as e:
+            log(e)
 
         return chunks
     
